@@ -39,6 +39,8 @@
   const tilt = dialog.querySelector('.tcard__tilt');
   const inner = dialog.querySelector('.tcard__inner');
   const front = dialog.querySelector('.tcard__face--front');
+  const back = dialog.querySelector('.tcard__face--back');
+  const flipBtn = dialog.querySelector('.tcard-dialog__flip');
 
   let openTile = null;
   let busy = false;
@@ -268,10 +270,16 @@
       event.preventDefault();
       closeCard();
     });
-    // Clicking the backdrop or the close button (anything outside the card) closes it.
+    // Clicking the card flips it; clicking the backdrop or the close button closes it.
     dialog.addEventListener('click', (event) => {
-      if (!event.target.closest('.tcard')) closeCard();
+      if (event.target.closest('.tcard-dialog__flip')) return;
+      if (event.target.closest('.tcard')) {
+        if (!window.getSelection().toString()) setFlipped(!isFlipped()); // not while selecting text
+        return;
+      }
+      closeCard();
     });
+    flipBtn.addEventListener('click', () => setFlipped(!isFlipped()));
     dialog.addEventListener('close', () => {
       dialog.classList.remove('is-closing');
       if (openTile) {
@@ -287,6 +295,7 @@
   function openCard(person, tile) {
     if (busy || dialog.open) return;
     fillCard(person);
+    setFlipped(false);
     resetTilt();
     dialog.showModal();
     markOverflow(front.querySelector('.tcard__body'));
@@ -323,13 +332,33 @@
     const toTile = tileTransform(openTile);
     const opts = { duration: CLOSE_MS, easing: 'cubic-bezier(.5, 0, .75, 0)', fill: 'forwards' };
     const cardAnim = card.animate([{ transform: 'none' }, { transform: toTile }], opts);
-    const innerAnim = inner.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }], opts);
+    // Already showing the back? Then it flies home as is; otherwise it turns over on the way.
+    const innerFrames = isFlipped()
+      ? [{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(180deg)' }]
+      : [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }];
+    const innerAnim = inner.animate(innerFrames, opts);
     cardAnim.finished.finally(() => {
       dialog.close();
       cardAnim.cancel();
       innerAnim.cancel();
       busy = false;
     });
+  }
+
+  // ---------- flip while open ----------
+
+  function isFlipped() {
+    return inner.classList.contains('is-flipped');
+  }
+
+  // Turns the open card over. The hidden side is made inert so Tab and screen readers skip it.
+  function setFlipped(flipped) {
+    if (busy) return;
+    inner.classList.toggle('is-flipped', flipped);
+    flipBtn.setAttribute('aria-pressed', String(flipped));
+    front.inert = flipped;
+    front.setAttribute('aria-hidden', String(flipped));
+    back.setAttribute('aria-hidden', String(!flipped));
   }
 
   // Transform that puts the centered card over the tile's photo, same width.

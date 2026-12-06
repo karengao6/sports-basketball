@@ -280,11 +280,31 @@
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
 }
 
-.tcard-dialog.is-closing .tcard-dialog__close {
+.tcard-dialog__flip {
+  position: absolute;
+  top: 16px;
+  right: 72px;
+  z-index: 1;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font: 700 0.95rem var(--tc-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+}
+
+.tcard-dialog.is-closing .tcard-dialog__close,
+.tcard-dialog.is-closing .tcard-dialog__flip {
   opacity: 0;
   transition: opacity 0.2s;
 }
 
+.tcard-dialog__flip:focus-visible,
 .tcard-dialog__close:focus-visible {
   outline: 3px solid var(--rs-orange);
   outline-offset: 3px;
@@ -317,6 +337,15 @@
 .tcard__tilt {
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.15s ease-out;
+  cursor: pointer;  /* click the open card to flip it */
+}
+
+.tcard__inner {
+  transition: transform 0.6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.tcard__inner.is-flipped {
+  transform: rotateY(180deg);
 }
 
 .tcard__face {
@@ -663,7 +692,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .roster-tile__photo,
-  .tcard__tilt {
+  .tcard__tilt,
+  .tcard__inner {
     transition: none;
   }
 
