@@ -37,12 +37,6 @@
   font-weight: 400;
 }
 
-.roster__hint {
-  margin: 0 0 1.5rem;
-  color: var(--rs-color-muted);
-  font-size: 0.95rem;
-}
-
 .roster__empty {
   color: var(--rs-color-muted);
 }
@@ -421,10 +415,6 @@
   object-position: 50% 20%;
 }
 
-.pocket-card__photo .avatar--initials {
-  font-size: 1.9rem;
-}
-
 .pocket-card__num {
   position: absolute;
   top: 8px;
@@ -448,19 +438,11 @@
   letter-spacing: 0.01em;
 }
 
-/* Photo or, without one, initials. */
+/* Photo or, without one, an empty frame. */
 .avatar {
   display: block;
   object-fit: cover;
   background: #f1eef0;
-}
-
-.avatar--initials {
-  display: grid;
-  place-items: center;
-  color: #8f8790;
-  font: 700 2rem var(--tc-display);
-  letter-spacing: 0.02em;
 }
 
 /* ---------- card dialog ---------- */
@@ -673,12 +655,6 @@
     radial-gradient(circle at 50% 40%, #ffd8a8 0%, #f58025 70%, #b84a00 100%);
 }
 
-.tcard__photo .avatar--initials {
-  color: #fff;
-  font-size: 3.5rem;
-  text-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
-}
-
 .tcard__strip {
   margin: -6px 10px 0;
   padding: 2px 8px;
@@ -786,7 +762,6 @@
   padding: 4px 8px;
   border: 1.5px solid var(--tc-gold);
   border-radius: 4px;
-  font-style: italic;
 }
 
 .tcard__text {
@@ -796,7 +771,6 @@
 .tcard__soon {
   margin: 0;
   color: #8a6a4a;
-  font-style: italic;
 }
 
 .tcard__stats {

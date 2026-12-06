@@ -256,17 +256,16 @@
   }
 
   function avatar(person) {
-    if (person.photo) {
-      const img = el('img', 'avatar');
-      img.src = person.photo;
-      img.alt = '';
-      img.loading = 'lazy';
-      return img;
+    if (!person.photo) {
+      const blank = el('span', 'avatar');
+      blank.setAttribute('aria-hidden', 'true');
+      return blank;
     }
-    const initials = person.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
-    const span = el('span', 'avatar avatar--initials', initials);
-    span.setAttribute('aria-hidden', 'true');
-    return span;
+    const img = el('img', 'avatar');
+    img.src = person.photo;
+    img.alt = '';
+    img.loading = 'lazy';
+    return img;
   }
 
 
@@ -343,7 +342,7 @@
     const wrap = el('section', `tcard__section ${className}`);
     wrap.append(el('h4', 'tcard__section-title', title));
     if (!items || !items.length) {
-      wrap.append(el('p', 'tcard__soon', 'Coming soon'));
+      wrap.append(el('p', 'tcard__soon', 'none'));
       return wrap;
     }
     if (tag === 'p') {
