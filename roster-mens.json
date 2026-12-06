@@ -12,7 +12,7 @@
     { "number": "3",  "name": "Dalen Davis",            "position": "G" },
     { "number": "5",  "name": "Ethan Sabec",            "position": "G" },
     { "number": "6",  "name": "Ryan Mandes",            "position": "G" },
-    { "number": "8",  "name": "Landon Clark",           "position": "G" },
+    { "number": "8",  "name": "Landon Clark",           "position": "G", "photo": "assets/Landon-Clark.webp" },
     { "number": "10", "name": "Noah Cohen",             "position": "G" },
     { "number": "21", "name": "Jack Stanton",           "position": "G" },
     { "number": "22", "name": "Zio Kim",                "position": "G" },

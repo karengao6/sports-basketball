@@ -3,8 +3,8 @@
 // {
 //   "players": [
 //     { "number": "4", "name": "CJ Happy", "position": "F",
-//       "photo": "assets/roster/cj-happy.jpg",
-//       "height": "6-8", "year": "Junior", "hometown": "Austin, Texas",
+//       "photo": "assets/CJ-Happy.webp",   // portrait headshot, ideally 600×900 or larger
+//       "class": "Junior", "height": "6-8", "weight": "215 lbs",
 //       "stats": { "PPG": "12.4", "RPG": "6.1" },      // label -> value, shown as chips
 //       "strengths": ["Pick-and-pop shooting"],
 //       "weaknesses": ["Foul trouble"],
@@ -18,7 +18,6 @@
 
 (function () {
   const ROSTER_FILE = 'roster-mens.json';
-  const TEAM_LABEL = 'Princeton Tigers · 2026–27';
 
   // Order of the groups on the page, and where the dot sits on the little court (0–100 box).
   const POSITION_GROUPS = [
@@ -67,7 +66,6 @@
       return;
     }
     const people = [...players.map((p) => ({ ...p, kind: 'player' })), ...coaches.map((c) => ({ ...c, kind: 'coach' }))];
-    people.forEach((p, i) => { p.cardNo = `${i + 1}/${people.length}`; });
 
     const groups = POSITION_GROUPS
       .map((group) => buildGroup(group.label, people.filter((p) => p.kind === 'player' && p.position === group.key), 'players', group))
@@ -196,8 +194,9 @@
     const photo = el('figure', 'tcard__photo');
     photo.append(avatar(person));
 
-    const facts = isCoach ? [person.title] : [person.height, person.year, person.hometown];
-    const strip = el('p', 'tcard__strip', facts.filter(Boolean).join(' · ') || (isCoach ? 'Coach' : positionName(person.position)));
+    const strip = isCoach
+      ? el('p', 'tcard__strip', person.title || 'Coach')
+      : vitals([['Class', person.class], ['Ht', person.height], ['Wt', person.weight]]);
 
     const body = el('div', 'tcard__body');
     body.tabIndex = 0; // scrollable region must be reachable by keyboard
@@ -211,13 +210,27 @@
     }
     body.append(cardSection('Highlights', person.highlights, 'tcard__flavor'));
 
-    const foot = el('footer', 'tcard__foot');
-    foot.append(el('span', null, TEAM_LABEL), el('span', null, person.cardNo));
-
-    panel.append(head, photo, strip, body, foot);
+    panel.append(head, photo, strip, body);
     const shine = el('span', 'tcard__shine');
     shine.setAttribute('aria-hidden', 'true');
     front.replaceChildren(panel, shine);
+    body.addEventListener('scroll', () => markOverflow(body));
+  }
+
+  // Adds the bottom fade while the details still have more to scroll.
+  function markOverflow(body) {
+    body.classList.toggle('has-more', body.scrollTop + body.clientHeight < body.scrollHeight - 2);
+  }
+
+  // Class / Ht / Wt strip under the photo. A missing value shows a dash so the strip keeps its shape.
+  function vitals(rows) {
+    const list = el('dl', 'tcard__strip tcard__strip--vitals');
+    for (const [label, value] of rows) {
+      const cell = el('div', 'tcard__vital');
+      cell.append(el('dt', null, label), el('dd', null, value || '—'));
+      list.append(cell);
+    }
+    return list;
   }
 
   function statChips(stats) {
@@ -276,6 +289,7 @@
     fillCard(person);
     resetTilt();
     dialog.showModal();
+    markOverflow(front.querySelector('.tcard__body'));
     openTile = tile;
     if (reducedMotion()) return;
 
