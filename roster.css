@@ -1,0 +1,640 @@
+.roster {
+  /* page colors */
+  --rs-color-text: #111111;
+  --rs-color-muted: #444444;
+  --rs-band-a: #b8b8b8;            /* alternating group backgrounds */
+  --rs-band-b: #f6cfab;
+  --rs-color-focus: #111111;
+  --rs-orange: #f58025;            /* Princeton orange */
+
+  /* trading card colors */
+  --tc-frame: linear-gradient(135deg, #ffd27a 0%, #f58025 30%, #ffb347 55%, #e8701a 80%, #ffd27a 100%);
+  --tc-panel: linear-gradient(180deg, #fff8ee 0%, #fde3c6 100%);
+  --tc-gold: #c9971c;
+  --tc-ink: #1a1a1a;
+
+  /* layout */
+  --rs-photo: 84px;                /* tile photo diameter */
+  --tc-width: min(340px, 88vw, calc((100dvh - 96px) * 63 / 88)); /* card keeps 63:88 like a real card */
+
+  padding: 3rem 1.5rem 4rem;
+  color: var(--rs-color-text);
+}
+
+.roster__title {
+  margin: 0 0 1rem;
+  font-size: 2.25rem;
+  font-weight: 400;
+}
+
+.roster__hint {
+  margin: 0.75rem 0 1rem;
+  color: var(--rs-color-muted);
+  font-size: 0.95rem;
+}
+
+.roster__empty {
+  color: var(--rs-color-muted);
+}
+
+/* ---------- Players / Coaches filter ---------- */
+
+.roster__filters {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #111;
+  border-radius: 999px;
+}
+
+.roster__filter {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.roster__filter[aria-pressed="true"] {
+  background: #111;
+  color: #fff;
+}
+
+.roster__filter:focus-visible {
+  outline: 2px solid var(--rs-orange);
+  outline-offset: 2px;
+}
+
+/* ---------- position groups ---------- */
+
+.roster__group {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 1rem 1.5rem;
+  padding: 1.5rem 1.25rem;
+  background: var(--rs-band-a);
+}
+
+.roster__group:nth-child(even) {
+  background: var(--rs-band-b);
+}
+
+.roster__group[hidden] {
+  display: none;
+}
+
+.roster__group-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.roster__court {
+  display: block;
+  width: 84px;
+  height: 84px;
+}
+
+.court-line {
+  fill: none;
+  stroke: #555;
+  stroke-width: 1.5;
+}
+
+.court-floor {
+  fill: #fff;
+}
+
+.court-key {
+  fill: #f0f0f0;
+}
+
+.court-hoop {
+  fill: none;
+  stroke: var(--rs-orange);
+  stroke-width: 1.5;
+}
+
+.court-marker {
+  fill: var(--rs-orange);
+  stroke: #8a3b00;
+  stroke-width: 1;
+}
+
+.court-marker-label {
+  font: 700 8px franklin-gothic-urw, "Franklin Gothic Book", sans-serif;
+  fill: #111;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.roster__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 1.25rem 0.5rem;
+}
+
+/* ---------- tiles ---------- */
+
+.roster-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.roster-tile:focus-visible {
+  outline: 2px solid var(--rs-color-focus);
+  outline-offset: 2px;
+}
+
+.roster-tile__photo {
+  position: relative;
+  width: var(--rs-photo);
+  height: var(--rs-photo);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.roster-tile:hover .roster-tile__photo,
+.roster-tile:focus-visible .roster-tile__photo {
+  transform: translateY(-5px) rotate(-4deg);
+  filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.3));
+}
+
+/* While its card is open the photo has "lifted out" of the grid. */
+.roster-tile.is-lifted .roster-tile__photo {
+  visibility: hidden;
+}
+
+.roster-tile__photo .avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.roster-tile__num {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #111;
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.roster-tile__name {
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+/* Photo or, without one, initials on a soft circle. */
+.avatar {
+  display: block;
+  object-fit: cover;
+  background: #f1eef0;
+}
+
+.avatar--initials {
+  display: grid;
+  place-items: center;
+  color: #6b6b6b;
+  font: 600 1.6rem franklin-gothic-urw, "Franklin Gothic Book", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- card dialog ---------- */
+
+.tcard-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.tcard-dialog::backdrop {
+  background: rgb(12 12 12 / 0.72);
+  backdrop-filter: blur(3px);
+  animation: tcard-fade-in 0.35s ease both;
+}
+
+.tcard-dialog.is-closing::backdrop {
+  animation: tcard-fade-out 0.5s ease both;
+}
+
+@keyframes tcard-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes tcard-fade-out {
+  to { opacity: 0; }
+}
+
+.tcard-dialog__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+}
+
+.tcard-dialog.is-closing .tcard-dialog__close {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.tcard-dialog__close:focus-visible {
+  outline: 3px solid var(--rs-orange);
+  outline-offset: 3px;
+}
+
+.tcard-stage {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+}
+
+/* Three stacked layers so their transforms never fight:
+   .tcard (fly in/out) > .tcard__tilt (pointer tilt) > .tcard__inner (flip). */
+.tcard {
+  width: var(--tc-width);
+  aspect-ratio: 63 / 88;
+  transform-style: preserve-3d;
+}
+
+.tcard__tilt,
+.tcard__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.tcard__tilt {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.15s ease-out;
+}
+
+.tcard__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+}
+
+/* ---------- card front: the details ---------- */
+
+.tcard__face--front {
+  display: flex;
+  padding: 10px;
+  box-sizing: border-box;
+  background: var(--tc-frame);
+}
+
+.tcard__panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 8px;
+  border-radius: 9px;
+  background: var(--tc-panel);
+  color: var(--tc-ink);
+  box-shadow: inset 0 0 0 1.5px var(--tc-gold);
+}
+
+.tcard__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  column-gap: 8px;
+}
+
+.tcard__stage {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0 0 2px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #111;
+  color: #ffd27a;
+  font: 600 0.65rem franklin-gothic-urw, "Franklin Gothic Book", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tcard__name {
+  margin: 0;
+  font: 700 1.3rem/1.1 franklin-gothic-urw, "Franklin Gothic Book", sans-serif;
+}
+
+.tcard__hp {
+  margin: 0;
+  color: #b84a00;
+  font: 700 1.5rem/1 franklin-gothic-urw, "Franklin Gothic Book", sans-serif;
+}
+
+.tcard__hp-label {
+  margin-right: 2px;
+  font-size: 0.6rem;
+  vertical-align: 0.4em;
+}
+
+.tcard__photo {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+  border: 4px solid transparent;
+  border-radius: 4px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #f7e19a, var(--tc-gold), #f7e19a) border-box;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+  overflow: hidden;
+}
+
+.tcard__photo .avatar {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 50% 40%, #ffd8a8 0%, #f58025 70%, #b84a00 100%);
+}
+
+.tcard__photo .avatar--initials {
+  color: #fff;
+  font-size: 3.5rem;
+  text-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+}
+
+.tcard__strip {
+  margin: -6px 10px 0;
+  padding: 2px 8px;
+  background: linear-gradient(90deg, #e9c76b, #f7e19a, #e9c76b);
+  font-size: 0.7rem;
+  font-style: italic;
+  text-align: center;
+  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+}
+
+.tcard__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.tcard__body:focus-visible {
+  outline: 2px solid var(--rs-orange);
+  outline-offset: 2px;
+}
+
+.tcard__section {
+  padding: 6px 0;
+  border-bottom: 1px solid rgb(0 0 0 / 0.15);
+}
+
+.tcard__section:last-child {
+  border-bottom: 0;
+}
+
+.tcard__section-title {
+  margin: 0 0 3px;
+  font: 700 0.7rem franklin-gothic-urw, "Franklin Gothic Book", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tcard__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tcard__list li {
+  position: relative;
+  padding-left: 18px;
+}
+
+/* "Energy" pips, like the cost icons beside an attack. */
+.tcard__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffd27a, var(--rs-orange) 60%, #b84a00);
+  box-shadow: 0 0 0 1px #111;
+}
+
+.tcard__weak .tcard__list li::before {
+  background: radial-gradient(circle at 35% 35%, #9a9a9a, #333 70%);
+}
+
+.tcard__flavor {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--tc-gold);
+  border-radius: 4px;
+  font-style: italic;
+}
+
+.tcard__text {
+  margin: 0;
+}
+
+.tcard__soon {
+  margin: 0;
+  color: #8a6a4a;
+  font-style: italic;
+}
+
+.tcard__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 4px;
+}
+
+.tcard__stat {
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+}
+
+.tcard__stat dt {
+  color: #ffd27a;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+}
+
+.tcard__stat dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.tcard__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  color: #6b4a2a;
+  font: 600 0.6rem franklin-gothic-urw, "Franklin Gothic Book", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* Holo shine that follows the pointer. */
+.tcard__shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.55), transparent 45%),
+    linear-gradient(115deg, transparent 25%, rgb(255 214 140 / 0.35) 42%, rgb(150 220 255 / 0.3) 52%, rgb(255 150 220 / 0.25) 60%, transparent 75%);
+  background-size: 100% 100%, 250% 250%;
+  background-position: center, var(--mx, 50%) var(--my, 50%);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tcard__tilt:hover .tcard__shine {
+  opacity: 1;
+}
+
+/* ---------- card back: shown mid-flip ---------- */
+
+.tcard__face--back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border: 10px solid var(--rs-orange);
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 50% 45%, rgb(245 128 37 / 0.35), transparent 60%),
+    repeating-linear-gradient(115deg, #111 0 16px, #1f1f1f 16px 26px);
+}
+
+.tcard__emblem {
+  width: 52%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rs-orange);
+  box-shadow: 0 0 0 6px #111, 0 0 0 10px #ffd27a;
+}
+
+.tcard__emblem img {
+  width: 70%;
+  height: auto;
+}
+
+.tcard__back-label {
+  margin: 0;
+  color: #ffd27a;
+  font: 700 1rem franklin-gothic-urw, "Franklin Gothic Book", sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 600px) {
+  .roster {
+    --rs-photo: 72px;
+    padding-inline: 0.75rem;
+  }
+
+  .roster__group {
+    grid-template-columns: 1fr;
+    padding: 1.25rem 0.75rem;
+  }
+
+  .roster__group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .roster__group-title {
+    margin: 0;
+  }
+
+  .roster__court {
+    width: 60px;
+    height: 60px;
+  }
+
+  .roster__grid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+
+  .roster-tile__name {
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roster-tile__photo,
+  .tcard__tilt {
+    transition: none;
+  }
+
+  .roster-tile:hover .roster-tile__photo,
+  .roster-tile:focus-visible .roster-tile__photo {
+    transform: none;
+  }
+}

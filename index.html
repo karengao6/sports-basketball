@@ -16,6 +16,8 @@
         <link rel="stylesheet" href="timeline.css">
         <script src="navbar.js" defer></script>
         <script src="timeline.js" defer></script>
+        <link rel="stylesheet" href="roster.css">
+        <script src="roster.js" defer></script>
     </head>
     <body>
         <nav id="top-nav">
@@ -50,6 +52,37 @@
       <div class="timeline__scroller" tabindex="0" role="region" aria-label="Season schedule, scrolls horizontally">
         <div class="timeline__track"></div>
       </div>
+    </section>
+
+    <section id="roster" class="roster" aria-labelledby="roster-title">
+      <h2 id="roster-title" class="roster__title">Roster</h2>
+      <div class="roster__filters" role="group" aria-label="Show roster">
+        <button type="button" class="roster__filter" data-filter="players" aria-pressed="true">Players</button>
+        <button type="button" class="roster__filter" data-filter="coaches" aria-pressed="false">Coaches</button>
+      </div>
+      <p class="roster__hint">Tap a card to flip it over!</p>
+      <div class="roster__groups"></div>
+
+      <dialog class="tcard-dialog" aria-labelledby="tcard-name">
+        <button type="button" class="tcard-dialog__close" aria-label="Close card" autofocus>
+          <span aria-hidden="true">×</span>
+        </button>
+        <div class="tcard-stage">
+          <article class="tcard">
+            <div class="tcard__tilt">
+              <div class="tcard__inner">
+                <div class="tcard__face tcard__face--front"></div>
+                <div class="tcard__face tcard__face--back" aria-hidden="true">
+                  <div class="tcard__emblem">
+                    <img src="https://dirgyzwl2hnqq.cloudfront.net/ccf17f3580e19b7680cf1d66e39ded65/dist/img/tiger-head.png" alt="">
+                  </div>
+                  <p class="tcard__back-label">Princeton Tigers</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </dialog>
     </section>
     </body>
 </html>

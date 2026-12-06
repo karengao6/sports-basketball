@@ -1,0 +1,28 @@
+{
+  "players": [
+    { "number": "4",  "name": "CJ Happy",               "position": "F" },
+    { "number": "7",  "name": "Malik Abdullahi",        "position": "F" },
+    { "number": "11", "name": "Will Kutzler",           "position": "F" },
+    { "number": "12", "name": "Jacob Huggins",          "position": "F" },
+    { "number": "15", "name": "Cash McSweeney",         "position": "F" },
+    { "number": "24", "name": "Jacob Hammond",          "position": "F" },
+    { "number": "0",  "name": "Louis O’Keefe",          "position": "G" },
+    { "number": "1",  "name": "Jake Sussberg",          "position": "G" },
+    { "number": "2",  "name": "Peyton Seals",           "position": "G" },
+    { "number": "3",  "name": "Dalen Davis",            "position": "G" },
+    { "number": "5",  "name": "Ethan Sabec",            "position": "G" },
+    { "number": "6",  "name": "Ryan Mandes",            "position": "G" },
+    { "number": "8",  "name": "Landon Clark",           "position": "G" },
+    { "number": "10", "name": "Noah Cohen",             "position": "G" },
+    { "number": "21", "name": "Jack Stanton",           "position": "G" },
+    { "number": "22", "name": "Zio Kim",                "position": "G" },
+    { "number": "30", "name": "Christopher Kirkpatrick","position": "G" },
+    { "number": "33", "name": "Jackson Hicke",          "position": "G" },
+    { "number": "66", "name": "Cooper Mueler",          "position": "G" },
+    { "number": "23", "name": "Sebastian Whitfield",    "position": "G/F" },
+    { "number": "9",  "name": "William Higgs",          "position": "C" }
+  ],
+  "coaches": [
+    { "name": "Mitch Henderson", "title": "Head Coach" }
+  ]
+}
