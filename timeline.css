@@ -1,0 +1,215 @@
+
+.timeline {
+  /* colors */
+  --tl-color-text: #111111;        /* title, card text, month labels */
+  --tl-color-text-muted: #444444;  /* card dates and detail lines */
+  --tl-color-axis: #111111;        /* the main horizontal line */
+  --tl-color-stem: #666666;        /* dotted line from dot to card */
+  --tl-color-card-bg: #eeeeee;     /* card background */
+  --tl-color-shadow: rgba(0, 0, 0, 0.18); /* shadow under an open card */
+  --tl-color-dot: #d9d9d9;         /* every game's dot */
+  --tl-color-dot-ring: #111111;    /* outline on the hovered/focused dot */
+  --tl-color-focus: #111111;       /* keyboard focus outline */
+
+  /* type */
+  --tl-font: inherit;              
+
+  /* layout */
+  --tl-card-w: 110px;              /* card width (same closed and open; cards only grow downward) */
+  --tl-card-nudge: 12px;           /* how far a card starts left of its dot */
+  --tl-card-h: 52px;               /* closed card height (fits date + two-line opponent) */
+  --tl-expand-room: 64px;          /* space kept under cards above the line, for opening downward */
+  --tl-axis-y: 240px;              /* distance from the top of the track to the line */
+  --tl-first-offset: 28px;         /* gap between the line and the nearest cards */
+  --tl-level-gap: 64px;            /* extra gap for the second row of cards */
+  --tl-dot-size: 14px;
+
+  padding: 5rem 1.5rem 2rem;
+  font-family: var(--tl-font);
+  color: var(--tl-color-text);
+}
+
+.timeline__title {
+  margin: 0 0 1rem;
+  font-size: 2.25rem;
+  font-weight: 400;
+}
+
+.timeline__scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+
+.timeline__scroller:focus-visible {
+  outline: 2px solid var(--tl-color-focus);
+  outline-offset: 4px;
+}
+
+.timeline__track {
+  position: relative;
+  height: 500px;
+}
+
+/* Shown instead of the timeline when schedule.json has no games. */
+.timeline__empty {
+  margin: 0;
+  color: var(--tl-color-text-muted);
+}
+
+.timeline__axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--tl-axis-y);
+  border-top: 2px solid var(--tl-color-axis);
+}
+
+.timeline__month {
+  position: absolute;
+  bottom: 0.5rem;
+  left: var(--x);                  /* the 1st of the month; text starts there */
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+.timeline__games {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game {
+  --offset: calc(var(--tl-first-offset) + var(--level) * var(--tl-level-gap));
+  position: absolute;
+  left: var(--x);
+  top: var(--tl-axis-y);
+}
+
+.game--above {
+  --offset: calc(var(--tl-first-offset) + var(--tl-expand-room) + var(--level) * var(--tl-level-gap));
+}
+
+.game:hover,
+.game:focus-within {
+  z-index: 2; /* open card sits above its neighbours */
+}
+
+.game__dot {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--tl-dot-size) / -2);
+  top: calc(var(--tl-dot-size) / -2);
+  width: var(--tl-dot-size);
+  height: var(--tl-dot-size);
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--tl-color-dot);
+}
+
+.game:hover .game__dot,
+.game:focus-within .game__dot {
+  border-color: var(--tl-color-dot-ring);
+}
+
+.game__stem {
+  position: absolute;
+  left: 0;
+  height: var(--offset);
+  border-left: 1px dotted var(--tl-color-stem);
+}
+
+.game--above .game__stem { bottom: 0; }
+.game--below .game__stem { top: 0; }
+
+.game__card {
+  position: absolute;
+  left: calc(-1 * var(--tl-card-nudge));
+  width: var(--tl-card-w);
+  min-height: var(--tl-card-h);
+  box-sizing: border-box;
+  padding: 6px 8px;
+  background: var(--tl-color-card-bg);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  transition: box-shadow 0.15s ease;
+}
+
+/* Every card is pinned by its top edge so all cards open downward.
+   An above card's top sits one closed-card height above where its stem ends. */
+.game--above .game__card { top: calc(-1 * (var(--offset) + var(--tl-card-h))); }
+.game--below .game__card { top: var(--offset); }
+
+.game__card:focus-visible {
+  outline: 2px solid var(--tl-color-focus);
+  outline-offset: 2px;
+}
+
+.game__date {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--tl-color-text-muted);
+}
+
+.game__opponent {
+  display: block;
+}
+
+.game__details {
+  display: flex;
+  flex-direction: column;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 0.7rem;
+  color: var(--tl-color-text-muted);
+  transition: max-height 0.2s ease, opacity 0.2s ease, margin-top 0.2s ease;
+}
+
+/* expanded state: hover with a mouse, or focus with keyboard/tap ---- */
+.game:hover .game__card,
+.game:focus-within .game__card {
+  box-shadow: 0 2px 8px var(--tl-color-shadow);
+}
+
+.game:hover .game__details,
+.game:focus-within .game__details {
+  max-height: 6em;
+  opacity: 1;
+  margin-top: 4px;
+}
+
+/* Games in a crowded bit show only a dot until hovered. */
+.game--dot-only .game__card,
+.game--dot-only .game__stem {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.game--dot-only:hover .game__card,
+.game--dot-only:hover .game__stem,
+.game--dot-only:focus-within .game__card,
+.game--dot-only:focus-within .game__stem {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.game.game--dismissed .game__details {
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+}
+
+.game--dot-only.game--dismissed .game__card,
+.game--dot-only.game--dismissed .game__stem {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game__card,
+  .game__details {
+    transition: none;
+  }
+}
