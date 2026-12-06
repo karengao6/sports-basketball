@@ -2,10 +2,16 @@
   /* page colors */
   --rs-color-text: #111111;
   --rs-color-muted: #444444;
-  --rs-band-a: #b8b8b8;            /* alternating group backgrounds */
-  --rs-band-b: #f6cfab;
   --rs-color-focus: #111111;
   --rs-orange: #f58025;            /* Princeton orange */
+
+  /* binder */
+  --bd-cover: #1d1c1b;             /* black leatherette */
+  --bd-stitch: rgb(255 255 255 / 0.14);
+  --bd-sheet: #f1efea;             /* the page behind the sleeves */
+  --bd-seam: #cdc8bf;              /* welded seams between pockets */
+  --bd-gutter: 46px;               /* space between the pages, where the rings sit */
+  --bd-tab-w: 92px;                /* how far the divider tabs stick out */
 
   /* trading card colors */
   --tc-frame: linear-gradient(135deg, #ffd27a 0%, #f58025 30%, #ffb347 55%, #e8701a 80%, #ffd27a 100%);
@@ -19,7 +25,6 @@
   --tc-text: minion-pro, Georgia, serif;
 
   /* layout */
-  --rs-photo: 84px;                /* tile photo diameter */
   --tc-width: min(340px, 88vw, calc((100dvh - 96px) * 63 / 88)); /* card keeps 63:88 like a real card */
 
   padding: 3rem 1.5rem 4rem;
@@ -27,13 +32,13 @@
 }
 
 .roster__title {
-  margin: 0 0 1rem;
+  margin: 0 0 0.5rem;
   font-size: 2.25rem;
   font-weight: 400;
 }
 
 .roster__hint {
-  margin: 0.75rem 0 1rem;
+  margin: 0 0 1.5rem;
   color: var(--rs-color-muted);
   font-size: 0.95rem;
 }
@@ -42,71 +47,293 @@
   color: var(--rs-color-muted);
 }
 
-/* ---------- Players / Coaches filter ---------- */
+/* ---------- binder ---------- */
 
-.roster__filters {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid #111;
-  border-radius: 999px;
+.binder {
+  position: relative;
+  max-width: 940px;                 /* a full spread fits on a laptop screen */
+  margin: 0 auto;
+  padding-right: var(--bd-tab-w);
 }
 
-.roster__filter {
+.binder__cover {
+  position: relative;
+  z-index: 1;                       /* sits over the tabs' inner ends */
+  padding: 20px;
+  border-radius: 10px 14px 14px 10px;
+  background: var(--bd-cover);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 2px 0 #0d0d0c,
+    0 14px 28px rgb(0 0 0 / 0.22);
+}
+
+/* Stitching around the edge of the cover. */
+.binder__cover::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed var(--bd-stitch);
+  border-radius: 6px 9px 9px 6px;
+  pointer-events: none;
+}
+
+.binder__spread {
+  position: relative;
+}
+
+.binder__pages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--bd-gutter);
+}
+
+.binder__page {
+  position: relative;
+  padding: 12px 14px 26px;
+  background: var(--bd-sheet);
+  border-radius: 3px;
+}
+
+/* Punched holes along the ring edge of each sheet. */
+.binder__page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  left: 4px;
+  background:
+    radial-gradient(circle at 50% 16.66%, var(--bd-cover) 4.5px, transparent 5px),
+    radial-gradient(circle at 50% 50%, var(--bd-cover) 4.5px, transparent 5px),
+    radial-gradient(circle at 50% 83.33%, var(--bd-cover) 4.5px, transparent 5px);
+}
+
+.binder__page:first-child::before {
+  left: auto;
+  right: 4px;
+}
+
+.binder__page-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  margin: 0 8px 10px;
+}
+
+.binder__page-title {
+  margin: 0;
+  font: 700 1.35rem/1 var(--tc-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.binder__page-part {
+  margin-left: auto;
+  color: #7d766b;
+  font: 400 0.8rem var(--tc-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.binder__folio {
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  right: 0;
+  color: #9d968a;
+  font: 400 0.75rem var(--tc-label);
+  text-align: center;
+}
+
+/* The clear sheet: a 3 × 3 grid of sleeves joined by welded seams. */
+.binder__pockets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 8px;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--bd-seam);
+  background: rgb(255 255 255 / 0.35);
+}
+
+.binder__pocket {
+  position: relative;
+  padding: 8px 7px 7px;
+  border-right: 1px solid var(--bd-seam);
+  border-bottom: 1px solid var(--bd-seam);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.55);
+}
+
+.binder__pocket:nth-child(3n) {
+  border-right: 0;
+}
+
+.binder__pocket:nth-last-child(-n + 3) {
+  border-bottom: 0;
+}
+
+/* An empty sleeve still holds the card's space. */
+.binder__pocket--empty::before {
+  content: "";
+  display: block;
+  aspect-ratio: 63 / 88;
+}
+
+/* Glare on the plastic, over whatever card is inside. The open top edge catches more light. */
+.binder__pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 5px),
+    linear-gradient(118deg, transparent 38%, rgb(255 255 255 / 0.32) 46%, rgb(255 255 255 / 0.08) 52%, transparent 60%);
+}
+
+/* ---------- rings ---------- */
+
+.binder__rings {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--bd-gutter) + 28px);   /* reaches into the punched holes on both pages */
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* The ring mechanism's metal plate down the spine. */
+.binder__rings::before {
+  content: "";
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  left: 50%;
+  width: 16px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: linear-gradient(90deg, #6d6d6d, #d9d9d9 35%, #f4f4f4 50%, #b4b4b4 70%, #5e5e5e);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+
+.binder__ring {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(#fafafa, #c2c2c2 45%, #8a8a8a 60%, #d6d6d6);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.35);
+}
+
+/* ---------- divider tabs ---------- */
+
+.binder__tabs {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: calc(var(--bd-tab-w) + 26px);
+}
+
+.binder__tab {
+  padding: 10px 10px 10px 36px;     /* the first ~26px hide under the cover */
   border: 0;
-  border-radius: 999px;
-  padding: 0.4rem 1rem;
-  background: transparent;
-  color: inherit;
-  font: inherit;
+  border-radius: 0 7px 7px 0;
+  color: var(--tc-ink);
+  font: 700 0.9rem var(--tc-label);
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
   cursor: pointer;
+  box-shadow: inset -1px 0 0 rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.2);
+  transform: translateX(-8px);
+  transition: transform 0.15s ease;
 }
 
-.roster__filter[aria-pressed="true"] {
-  background: #111;
-  color: #fff;
+/* Divider colors, the way a set of dividers comes in a pack. */
+.binder__tab--0 { background: #e77500; }
+.binder__tab--1 { background: #ece0c4; }
+.binder__tab--2 { background: #a9b8c2; }
+.binder__tab--3 { background: #d6cfa1; }
+
+.binder__tab:hover,
+.binder__tab[aria-current="true"] {
+  transform: translateX(0);
 }
 
-.roster__filter:focus-visible {
-  outline: 2px solid var(--rs-orange);
+.binder__tab[aria-current="true"] {
+  box-shadow: inset -1px 0 0 rgb(0 0 0 / 0.12), 0 2px 5px rgb(0 0 0 / 0.3);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.binder__tab:focus-visible {
+  outline: 2px solid var(--rs-color-focus);
   outline-offset: 2px;
 }
 
-/* ---------- position groups ---------- */
+/* ---------- page turning ---------- */
 
-.roster__group {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 1rem 1.5rem;
-  padding: 1.5rem 1.25rem;
-  background: var(--rs-band-a);
+.binder__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
 }
 
-.roster__group:nth-child(even) {
-  background: var(--rs-band-b);
+.binder__status {
+  margin: 0;
+  min-width: 9.5em;
+  color: var(--rs-color-muted);
+  font: 400 0.95rem var(--tc-label);
+  text-align: center;
 }
 
-.roster__group[hidden] {
-  display: none;
+.binder__turn {
+  padding: 6px 4px;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  background: none;
+  color: var(--rs-color-text);
+  font: 700 0.95rem var(--tc-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
-.roster__group-title {
-  margin: 0 0 0.75rem;
-  font-size: 1.4rem;
-  font-weight: 400;
-  line-height: 1.15;
+.binder__turn:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
+
+.binder__turn:focus-visible {
+  outline: 2px solid var(--rs-orange);
+  outline-offset: 3px;
+}
+
+/* ---------- court diagram on each page ---------- */
 
 .roster__court {
   display: block;
-  width: 84px;
-  height: 84px;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
 }
 
 .court-line {
   fill: none;
   stroke: #555;
-  stroke-width: 1.5;
+  stroke-width: 2;
 }
 
 .court-floor {
@@ -120,7 +347,7 @@
 .court-hoop {
   fill: none;
   stroke: var(--rs-orange);
-  stroke-width: 1.5;
+  stroke-width: 2;
 }
 
 .court-marker {
@@ -130,75 +357,80 @@
 }
 
 .court-marker-label {
-  font: 700 8px franklin-gothic-urw, "Franklin Gothic Book", sans-serif;
-  fill: #111;
-  text-anchor: middle;
-  dominant-baseline: central;
+  display: none;   /* too small to read at this size; the page title says the position */
 }
 
-.roster__grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 1.25rem 0.5rem;
-}
+/* ---------- pocket cards ---------- */
 
-/* ---------- tiles ---------- */
-
-.roster-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
+.pocket-card {
+  display: block;
   width: 100%;
-  padding: 6px 4px;
+  aspect-ratio: 63 / 88;
+  padding: 4px;
   border: 0;
-  border-radius: 10px;
-  background: none;
-  color: inherit;
+  border-radius: 6px;
+  background: var(--tc-frame);
+  color: var(--tc-ink);
   font: inherit;
-  text-align: center;
+  text-align: left;
   cursor: pointer;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.roster-tile:focus-visible {
-  outline: 2px solid var(--rs-color-focus);
+/* Hover/focus slides the card part-way out of its sleeve. */
+.pocket-card:hover,
+.pocket-card:focus-visible {
+  transform: translateY(-7px);
+  box-shadow: 0 6px 10px rgb(0 0 0 / 0.25);
+}
+
+.pocket-card:focus-visible {
+  outline: 3px solid var(--rs-color-focus);
   outline-offset: 2px;
 }
 
-.roster-tile__photo {
-  position: relative;
-  width: var(--rs-photo);
-  height: var(--rs-photo);
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-.roster-tile:hover .roster-tile__photo,
-.roster-tile:focus-visible .roster-tile__photo {
-  transform: translateY(-5px) rotate(-4deg);
-  filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.3));
-}
-
-/* While its card is open the photo has "lifted out" of the grid. */
-.roster-tile.is-lifted .roster-tile__photo {
+/* While its big card is open, the sleeve is empty. */
+.pocket-card.is-lifted {
   visibility: hidden;
 }
 
-.roster-tile__photo .avatar {
-  width: 100%;
+.pocket-card__frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  border-radius: 50%;
-  object-position: 50% 12%;  /* center the circle on the face, not the jersey */
+  border-radius: 3px;
+  background: var(--tc-panel);
+  box-shadow: inset 0 0 0 1px var(--tc-gold);
+  overflow: hidden;
 }
 
-.roster-tile__num {
+.pocket-card__photo {
+  flex: 1;
+  min-height: 0;
+  margin: 4px 4px 0;
+  border: 2px solid #e3c46a;
+  background: #eee8ea;
+  overflow: hidden;
+}
+
+.pocket-card__photo .avatar {
+  width: 100%;
+  height: 100%;
+  object-position: 50% 20%;
+}
+
+.pocket-card__photo .avatar--initials {
+  font-size: 1.9rem;
+}
+
+.pocket-card__num {
   position: absolute;
-  left: 0;
-  bottom: 2px;
-  min-width: 26px;
-  height: 26px;
+  top: 8px;
+  left: 8px;
+  min-width: 20px;
+  height: 20px;
   padding: 0 4px;
   box-sizing: border-box;
   border-radius: 999px;
@@ -206,15 +438,17 @@
   place-items: center;
   background: #111;
   color: #fff;
-  font-size: 0.8rem;
+  font: 700 0.75rem var(--tc-label);
 }
 
-.roster-tile__name {
-  font-size: 0.95rem;
-  line-height: 1.2;
+.pocket-card__name {
+  display: block;
+  padding: 4px 6px 5px;
+  font: 700 0.95rem/1.05 var(--tc-display);
+  letter-spacing: 0.01em;
 }
 
-/* Photo or, without one, initials on a soft circle. */
+/* Photo or, without one, initials. */
 .avatar {
   display: block;
   object-fit: cover;
@@ -224,7 +458,7 @@
 .avatar--initials {
   display: grid;
   place-items: center;
-  color: #6b6b6b;
+  color: #8f8790;
   font: 700 2rem var(--tc-display);
   letter-spacing: 0.02em;
 }
@@ -655,50 +889,109 @@
 
 /* ---------- small screens ---------- */
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .roster {
-    --rs-photo: 72px;
     padding-inline: 0.75rem;
   }
 
-  .roster__group {
+  .binder {
+    padding-right: 0;
+  }
+
+  /* Tabs run along the top edge of the binder instead of the side. */
+  .binder__tabs {
+    position: static;
+    flex-direction: row;
+    gap: 4px;
+    width: auto;
+    padding: 0 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .binder__tab {
+    flex-shrink: 0;
+    padding: 8px 10px 12px;
+    border-radius: 7px 7px 0 0;
+    font-size: 0.8rem;
+    transform: translateY(5px);
+  }
+
+  .binder__tab:hover,
+  .binder__tab[aria-current="true"] {
+    transform: translateY(0);
+  }
+
+  .binder__cover {
+    padding: 12px 10px 12px 34px;   /* room for the rings on the left */
+    border-radius: 10px;
+  }
+
+  .binder__pages {
     grid-template-columns: 1fr;
-    padding: 1.25rem 0.75rem;
   }
 
-  .roster__group-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .binder__page {
+    padding: 10px 6px 24px 16px;
   }
 
-  .roster__group-title {
-    margin: 0;
+  .binder__page:first-child::before {
+    left: 3px;
+    right: auto;
   }
 
-  .roster__court {
-    width: 60px;
-    height: 60px;
+  .binder__page-head {
+    margin-inline: 4px;
   }
 
-  .roster__grid {
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  .binder__pockets {
+    margin: 0 2px;
   }
 
-  .roster-tile__name {
-    font-size: 0.85rem;
+  .binder__pocket {
+    padding: 6px 4px 4px;
+  }
+
+  .binder__rings {
+    left: -30px;
+    width: 42px;
+    transform: none;
+  }
+
+  .binder__rings::before {
+    left: 6px;
+    width: 10px;
+    transform: none;
+  }
+
+  .pocket-card {
+    padding: 3px;
+  }
+
+  .pocket-card__name {
+    padding: 3px 4px 4px;
+    font-size: 0.8rem;
+  }
+
+  .pocket-card__num {
+    top: 6px;
+    left: 6px;
+    min-width: 17px;
+    height: 17px;
+    font-size: 0.65rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .roster-tile__photo,
+  .pocket-card,
+  .binder__tab,
   .tcard__tilt,
   .tcard__inner {
     transition: none;
   }
 
-  .roster-tile:hover .roster-tile__photo,
-  .roster-tile:focus-visible .roster-tile__photo {
+  .pocket-card:hover,
+  .pocket-card:focus-visible {
     transform: none;
   }
 }

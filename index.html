@@ -56,12 +56,30 @@
 
     <section id="roster" class="roster" aria-labelledby="roster-title">
       <h2 id="roster-title" class="roster__title">Roster</h2>
-      <div class="roster__filters" role="group" aria-label="Show roster">
-        <button type="button" class="roster__filter" data-filter="players" aria-pressed="true">Players</button>
-        <button type="button" class="roster__filter" data-filter="coaches" aria-pressed="false">Coaches</button>
+      <p class="roster__hint">Tap a card to pull it out of the binder. Tap it again to flip it over!</p>
+
+      <div class="binder">
+        <nav class="binder__tabs" aria-label="Binder sections"></nav>
+        <div class="binder__cover">
+          <div class="binder__spread">
+            <div class="binder__pages"></div>
+            <div class="binder__rings" aria-hidden="true">
+              <span class="binder__ring"></span>
+              <span class="binder__ring"></span>
+              <span class="binder__ring"></span>
+            </div>
+          </div>
+        </div>
+        <div class="binder__controls">
+          <button type="button" class="binder__turn" data-dir="-1" aria-label="Previous page">
+            <span aria-hidden="true">←</span> Prev
+          </button>
+          <p class="binder__status" aria-live="polite"></p>
+          <button type="button" class="binder__turn" data-dir="1" aria-label="Next page">
+            Next <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
-      <p class="roster__hint">Tap a card to flip it over!</p>
-      <div class="roster__groups"></div>
 
       <dialog class="tcard-dialog" aria-labelledby="tcard-name">
         <button type="button" class="tcard-dialog__close" aria-label="Close card" autofocus>

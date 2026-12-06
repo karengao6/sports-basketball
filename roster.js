@@ -21,11 +21,13 @@
 
   // Order of the groups on the page, and where the dot sits on the little court (0–100 box).
   const POSITION_GROUPS = [
-    { key: 'F', label: 'Forwards', single: 'Forward', marker: { x: 64, y: 20 } },
-    { key: 'G', label: 'Guards', single: 'Guard', marker: { x: 42, y: 50 } },
-    { key: 'G/F', label: 'Guards/ Forwards', single: 'Guard/Forward', marker: { x: 54, y: 78 } },
-    { key: 'C', label: 'Centers', single: 'Center', marker: { x: 80, y: 60 } },
+    { key: 'F', label: 'Forwards', tab: 'Forwards', single: 'Forward', marker: { x: 64, y: 20 } },
+    { key: 'G', label: 'Guards', tab: 'Guards', single: 'Guard', marker: { x: 42, y: 50 } },
+    { key: 'G/F', label: 'Guards / Forwards', tab: 'G / F', single: 'Guard/Forward', marker: { x: 54, y: 78 } },
+    { key: 'C', label: 'Centers', tab: 'Centers', single: 'Center', marker: { x: 80, y: 60 } },
   ];
+
+  const POCKETS_PER_PAGE = 9; // 3 × 3, like a standard binder sheet
 
   const OPEN_MS = 750;
   const CLOSE_MS = 550;
@@ -33,7 +35,11 @@
 
   const section = document.getElementById('roster');
   if (!section) return;
-  const groupsEl = section.querySelector('.roster__groups');
+  const pagesEl = section.querySelector('.binder__pages');
+  const tabsEl = section.querySelector('.binder__tabs');
+  const statusEl = section.querySelector('.binder__status');
+  const turnButtons = [...section.querySelectorAll('.binder__turn')];
+  const narrow = window.matchMedia('(max-width: 760px)');
   const dialog = section.querySelector('.tcard-dialog');
   const card = dialog.querySelector('.tcard');
   const tilt = dialog.querySelector('.tcard__tilt');
@@ -44,9 +50,12 @@
 
   let openTile = null;
   let busy = false;
+  let sections = []; // [{ label, tab, group, people, firstPage }]
+  let pages = [];    // [{ section, people, part, parts }]
+  let spreadStart = 0;
 
   loadRoster().then(render);
-  setUpFilters();
+  setUpBinder();
   setUpDialog();
 
   async function loadRoster() {
@@ -60,60 +69,158 @@
     }
   }
 
-  // ---------- roster grid ----------
+  // ---------- binder ----------
+  // Every section (a position, or the coaching staff) starts on a fresh page, nine pockets a
+  // page like a real card binder. Wide screens show two pages side by side, phones show one.
 
   function render({ players, coaches }) {
-    if (!players.length && !coaches.length) {
-      groupsEl.replaceChildren(el('p', 'roster__empty', 'The roster will appear here soon.'));
+    const people = [
+      ...players.map((p) => ({ ...p, kind: 'player' })),
+      ...coaches.map((c) => ({ ...c, kind: 'coach' })),
+    ];
+    if (!people.length) {
+      pagesEl.replaceChildren(el('p', 'roster__empty', 'The roster will appear here soon.'));
       return;
     }
-    const people = [...players.map((p) => ({ ...p, kind: 'player' })), ...coaches.map((c) => ({ ...c, kind: 'coach' }))];
 
-    const groups = POSITION_GROUPS
-      .map((group) => buildGroup(group.label, people.filter((p) => p.kind === 'player' && p.position === group.key), 'players', group))
-      .filter(Boolean);
-    const staff = buildGroup('Coaching Staff', people.filter((p) => p.kind === 'coach'), 'coaches');
-    if (staff) {
-      staff.hidden = true;
-      groups.push(staff);
+    sections = [
+      ...POSITION_GROUPS.map((group) => ({
+        label: group.label,
+        tab: group.tab,
+        group,
+        people: people.filter((p) => p.kind === 'player' && p.position === group.key),
+      })),
+      { label: 'Coaching Staff', tab: 'Coaches', people: people.filter((p) => p.kind === 'coach') },
+    ].filter((s) => s.people.length);
+
+    pages = [];
+    for (const s of sections) {
+      s.firstPage = pages.length;
+      const parts = Math.ceil(s.people.length / POCKETS_PER_PAGE);
+      for (let part = 0; part < parts; part++) {
+        const start = part * POCKETS_PER_PAGE;
+        pages.push({ section: s, people: s.people.slice(start, start + POCKETS_PER_PAGE), part: part + 1, parts });
+      }
     }
-    groupsEl.replaceChildren(...groups);
+
+    buildTabs();
+    showSpread(0);
+    narrow.addEventListener('change', () => showSpread(spreadStart));
   }
 
-  function buildGroup(label, members, kind, position) {
-    if (!members.length) return null;
-    const group = el('section', 'roster__group');
-    group.dataset.kind = kind;
-    const headingId = `roster-${label.toLowerCase().replace(/[^a-z]+/g, '-')}`;
-    group.setAttribute('aria-labelledby', headingId);
-
-    const head = el('header', 'roster__group-head');
-    const heading = el('h3', 'roster__group-title', label);
-    heading.id = headingId;
-    head.append(heading);
-    if (position) head.append(courtDiagram(position));
-
-    const list = el('ul', 'roster__grid');
-    for (const person of members) list.append(buildTile(person));
-    group.append(head, list);
-    return group;
+  function pagesPerSpread() {
+    return narrow.matches ? 1 : 2;
   }
 
-  function buildTile(person) {
-    const item = el('li', 'roster__item');
-    const btn = el('button', 'roster-tile');
+  function setUpBinder() {
+    for (const btn of turnButtons) {
+      btn.addEventListener('click', () => {
+        showSpread(spreadStart + Number(btn.dataset.dir) * pagesPerSpread(), Number(btn.dataset.dir));
+        // A button that just became disabled drops focus; hand it to the other one.
+        if (btn.disabled) turnButtons.find((b) => b !== btn).focus();
+      });
+    }
+  }
+
+  function buildTabs() {
+    const tabs = sections.map((s, i) => {
+      const tab = el('button', `binder__tab binder__tab--${i % 4}`, s.tab);
+      tab.type = 'button';
+      tab.addEventListener('click', () => {
+        const dir = Math.sign(s.firstPage - spreadStart) || null;
+        showSpread(s.firstPage, dir);
+      });
+      return tab;
+    });
+    tabsEl.replaceChildren(...tabs);
+  }
+
+  function showSpread(start, direction = null) {
+    const per = pagesPerSpread();
+    spreadStart = Math.max(0, Math.min(start, pages.length - 1));
+    const shown = [];
+    for (let i = spreadStart; i < spreadStart + per; i++) {
+      shown.push(pages[i] ? buildPage(pages[i], i) : blankPage());
+    }
+    pagesEl.replaceChildren(...shown);
+
+    const current = pages[spreadStart].section;
+    tabsEl.querySelectorAll('.binder__tab').forEach((tab, i) => {
+      if (sections[i] === current) tab.setAttribute('aria-current', 'true');
+      else tab.removeAttribute('aria-current');
+    });
+
+    const last = Math.min(spreadStart + per, pages.length);
+    turnButtons[0].disabled = spreadStart === 0;
+    turnButtons[1].disabled = last >= pages.length;
+    statusEl.textContent = last - spreadStart > 1
+      ? `Pages ${spreadStart + 1}–${last} of ${pages.length}`
+      : `Page ${spreadStart + 1} of ${pages.length}`;
+
+    if (direction && !reducedMotion()) {
+      pagesEl.animate(
+        [{ opacity: 0, transform: `translateX(${direction * 18}px)` }, { opacity: 1, transform: 'none' }],
+        { duration: 260, easing: 'ease-out' }
+      );
+    }
+  }
+
+  function buildPage(page, index) {
+    const pageEl = el('section', 'binder__page');
+    const title = page.parts > 1 ? `${page.section.label}, page ${page.part} of ${page.parts}` : page.section.label;
+    pageEl.setAttribute('aria-label', title);
+
+    const head = el('header', 'binder__page-head');
+    if (page.section.group) head.append(courtDiagram(page.section.group));
+    head.append(el('h3', 'binder__page-title', page.section.label));
+    if (page.parts > 1) head.append(el('span', 'binder__page-part', `${page.part} of ${page.parts}`));
+
+    const list = el('ul', 'binder__pockets');
+    for (let i = 0; i < POCKETS_PER_PAGE; i++) {
+      const pocket = el('li', 'binder__pocket');
+      const person = page.people[i];
+      if (person) {
+        pocket.append(buildPocketCard(person));
+      } else {
+        pocket.classList.add('binder__pocket--empty');
+        pocket.setAttribute('aria-hidden', 'true');
+      }
+      list.append(pocket);
+    }
+
+    const folio = el('span', 'binder__folio', String(index + 1));
+    folio.setAttribute('aria-hidden', 'true');
+    pageEl.append(head, list, folio);
+    return pageEl;
+  }
+
+  // The right-hand page after the last one: an empty sheet, so the spread keeps its shape.
+  function blankPage() {
+    const pageEl = el('div', 'binder__page binder__page--blank');
+    pageEl.setAttribute('aria-hidden', 'true');
+    const list = el('ul', 'binder__pockets');
+    for (let i = 0; i < POCKETS_PER_PAGE; i++) list.append(el('li', 'binder__pocket binder__pocket--empty'));
+    pageEl.append(list);
+    return pageEl;
+  }
+
+  // Small card in a sleeve: same frame as the big card, so pulling it out reads as one object.
+  function buildPocketCard(person) {
+    const btn = el('button', 'pocket-card');
     btn.type = 'button';
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-label', `${person.name}, ${subtitle(person)}. Open ${person.kind} card`);
 
-    const photo = el('span', 'roster-tile__photo');
+    const frame = el('span', 'pocket-card__frame');
+    const photo = el('span', 'pocket-card__photo');
     photo.append(avatar(person));
-    if (person.kind === 'player') photo.append(el('span', 'roster-tile__num', person.number));
+    frame.append(photo);
+    if (person.kind === 'player') frame.append(el('span', 'pocket-card__num', person.number));
+    frame.append(el('span', 'pocket-card__name', person.name));
 
-    btn.append(photo, el('span', 'roster-tile__name', person.name));
+    btn.append(frame);
     btn.addEventListener('click', () => openCard(person, btn));
-    item.append(btn);
-    return item;
+    return btn;
   }
 
   function subtitle(person) {
@@ -162,19 +269,6 @@
     return span;
   }
 
-  // ---------- filters (Players / Coaches) ----------
-
-  function setUpFilters() {
-    const buttons = section.querySelectorAll('.roster__filter');
-    for (const btn of buttons) {
-      btn.addEventListener('click', () => {
-        for (const other of buttons) other.setAttribute('aria-pressed', String(other === btn));
-        for (const group of groupsEl.querySelectorAll('.roster__group')) {
-          group.hidden = group.dataset.kind !== btn.dataset.filter;
-        }
-      });
-    }
-  }
 
   // ---------- trading card ----------
 
@@ -314,7 +408,7 @@
       { duration: OPEN_MS, easing: EASE }
     );
     inner.animate(
-      [{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(0deg)' }],
+      [{ transform: 'rotateY(360deg)' }, { transform: 'rotateY(0deg)' }],
       { duration: OPEN_MS, easing: EASE }
     );
     cardAnim.finished.finally(() => { busy = false; });
@@ -332,10 +426,10 @@
     const toTile = tileTransform(openTile);
     const opts = { duration: CLOSE_MS, easing: 'cubic-bezier(.5, 0, .75, 0)', fill: 'forwards' };
     const cardAnim = card.animate([{ transform: 'none' }, { transform: toTile }], opts);
-    // Already showing the back? Then it flies home as is; otherwise it turns over on the way.
+    // It goes back into its sleeve face-up, like the pocket card: a back-side card turns over on the way.
     const innerFrames = isFlipped()
-      ? [{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(180deg)' }]
-      : [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }];
+      ? [{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(360deg)' }]
+      : [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-360deg)' }];
     const innerAnim = inner.animate(innerFrames, opts);
     cardAnim.finished.finally(() => {
       dialog.close();
@@ -361,9 +455,9 @@
     back.setAttribute('aria-hidden', String(!flipped));
   }
 
-  // Transform that puts the centered card over the tile's photo, same width.
+  // Transform that puts the centered card exactly over the pocket card (same 63:88 shape).
   function tileTransform(tile) {
-    const from = tile.querySelector('.roster-tile__photo').getBoundingClientRect();
+    const from = tile.getBoundingClientRect();
     card.style.transform = 'none';
     const to = card.getBoundingClientRect();
     card.style.transform = '';
