@@ -211,6 +211,7 @@ article {
 .page-toggle,
 .content-toggle {
   --toggle-padding: 4px;
+  --toggle-motion: 0.65s ease;
 
   display: flex;
   align-items: stretch;
@@ -264,7 +265,7 @@ article {
   background: white;
   box-shadow: 0 1px 4px rgb(0 0 0 / 12%);
   transform: translateX(calc(var(--active-index) * 100%));
-  transition: transform 0.25s ease;
+  transition: transform var(--toggle-motion);
   pointer-events: none;
 }
 
@@ -319,6 +320,11 @@ article {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .page-toggle,
+  .content-toggle {
+    --toggle-motion: 0s;
+  }
+
   .page-toggle::before,
   .content-toggle::before,
   .page-toggle__button,
@@ -356,7 +362,7 @@ article {
         calc(var(--active-index) * 360deg)
     );
 
-    transition: left 0.35s ease, transform 0.35s ease;
+    transition: left var(--toggle-motion), transform var(--toggle-motion);
     filter: drop-shadow(0 1px 2px rgb(0 0 0 / 20%));
     pointer-events: none;
 }
@@ -426,7 +432,7 @@ article {
         calc(var(--active-index) * 360deg)
     );
 
-    transition: left 0.35s ease, transform 0.35s ease;
+    transition: left var(--toggle-motion), transform var(--toggle-motion);
     filter: drop-shadow(0 1px 2px rgb(0 0 0 / 20%));
     pointer-events: none;
 }
