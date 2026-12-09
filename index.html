@@ -16,6 +16,7 @@
         <link rel="stylesheet" href="timeline.css">
         <script src="navbar.js" defer></script>
         <script src="timeline.js" defer></script>
+        <script src="team-toggles.js" defer></script>
         <link rel="stylesheet" href="roster.css">
         <script src="roster.js" defer></script>
     </head>
@@ -34,7 +35,7 @@
       </div>
       <div id="nav-links">
         <div class="nav-dropdown" id="candidates-dropdown">
-          <button id="sections-toggle" type="button" aria-expanded="false" aria-controls="sections-menu">
+          <button id="candidates-toggle" type="button" aria-expanded="false" aria-controls="sections-menu">
             Sections<span class="dropdown-chevron" aria-hidden="true">▾</span>
           </button>
           <div id="candidates-menu" hidden>
@@ -46,63 +47,137 @@
         <a href="#credits">Credits</a>
       </div>
     </nav>
+    <main id="main-content">
+  <!-- MAIN PAGE TOGGLE -->
+  <div class="page-toggle" role="group" aria-label="Team guide sections">
+    <button
+      type="button"
+      class="page-toggle__button is-active"
+      data-view="about"
+      aria-pressed="true"
+    >
+      About the Team
+    </button>
 
-    <section id="timeline" class="timeline" aria-labelledby="timeline-title">
-      <h2 id="timeline-title" class="timeline__title">Season Timeline 2026–27</h2>
-      <div class="timeline__scroller" tabindex="0" role="region" aria-label="Season schedule, scrolls horizontally">
-        <div class="timeline__track"></div>
-      </div>
-    </section>
+    <button
+      type="button"
+      class="page-toggle__button"
+      data-view="members"
+      aria-pressed="false"
+    >
+      Meet the Team
+    </button>
 
-    <section id="roster" class="roster" aria-labelledby="roster-title">
-      <h2 id="roster-title" class="roster__title">Roster</h2>
+    <button
+      type="button"
+      class="page-toggle__button"
+      data-view="timeline"
+      aria-pressed="false"
+    >
+      Season Timeline
+    </button>
+  </div>
 
-      <div class="binder">
-        <nav class="binder__tabs" aria-label="Binder sections"></nav>
-        <div class="binder__cover">
-          <div class="binder__spread">
-            <div class="binder__pages"></div>
-            <div class="binder__rings" aria-hidden="true">
-              <span class="binder__ring"></span>
-              <span class="binder__ring"></span>
-              <span class="binder__ring"></span>
-            </div>
-          </div>
-        </div>
-        <div class="binder__controls">
-          <button type="button" class="binder__turn" data-dir="-1" aria-label="Previous page">
-            <span aria-hidden="true">←</span> Prev
-          </button>
-          <p class="binder__status" aria-live="polite"></p>
-          <button type="button" class="binder__turn" data-dir="1" aria-label="Next page">
-            Next <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </div>
+  <!-- VIEW 1: ABOUT THE TEAM -->
+  <section id="view-about" class="page-view"
+           aria-labelledby="about-title">
+    <h1 id="about-title">About the Team</h1>
 
-      <dialog class="tcard-dialog" aria-labelledby="tcard-name">
-        <button type="button" class="tcard-dialog__close" aria-label="Close card" autofocus>
-          <span aria-hidden="true">×</span>
-        </button>
-        <button type="button" class="tcard-dialog__flip" aria-pressed="false">
-          <span aria-hidden="true">↻</span> Flip
-        </button>
-        <div class="tcard-stage">
-          <article class="tcard">
-            <div class="tcard__tilt">
-              <div class="tcard__inner">
-                <div class="tcard__face tcard__face--front"></div>
-                <div class="tcard__face tcard__face--back" aria-hidden="true">
-                  <div class="tcard__emblem">
-                    <img src="https://dirgyzwl2hnqq.cloudfront.net/ccf17f3580e19b7680cf1d66e39ded65/dist/img/tiger-head.png" alt="">
-                  </div>
-                  <p class="tcard__back-label">Princeton Basketball</p>
-                </div>
+    <div class="content-toggle" role="group"
+         aria-label="Team assessment">
+      <button type="button"
+              class="content-toggle__button is-active"
+              data-content="strengths" aria-pressed="true">
+        Strengths
+      </button>
+      <button type="button"
+              class="content-toggle__button"
+              data-content="growths" aria-pressed="false">
+        Areas for Growth
+      </button>
+    </div>
+
+    <div id="content-strengths" class="team-content">
+      <h2>Strengths</h2>
+      <p>Add your team's strengths here.</p>
+    </div>
+
+    <div id="content-growths" class="team-content" hidden>
+      <h2>Areas for Growth</h2>
+      <p>Add your team's areas for growth here.</p>
+    </div>
+  </section>
+
+  <!-- VIEW 2: MEMBERS -->
+  <section id="view-members" class="page-view"
+           aria-labelledby="members-title" hidden>
+    <h1 id="members-title">Meet the Team</h1>
+      <section id="roster" class="roster" aria-labelledby="roster-title">
+        <h2 id="roster-title" class="roster__title">Roster</h2>
+
+        <div class="binder">
+          <nav class="binder__tabs" aria-label="Binder sections"></nav>
+          <div class="binder__cover">
+            <div class="binder__spread">
+              <div class="binder__pages"></div>
+              <div class="binder__rings" aria-hidden="true">
+                <span class="binder__ring"></span>
+                <span class="binder__ring"></span>
+                <span class="binder__ring"></span>
               </div>
             </div>
-          </article>
+          </div>
+          <div class="binder__controls">
+            <button type="button" class="binder__turn" data-dir="-1" aria-label="Previous page">
+              <span aria-hidden="true">←</span> Prev
+            </button>
+            <p class="binder__status" aria-live="polite"></p>
+            <button type="button" class="binder__turn" data-dir="1" aria-label="Next page">
+              Next <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
-      </dialog>
-    </section>
+
+        <dialog class="tcard-dialog" aria-labelledby="tcard-name">
+          <button type="button" class="tcard-dialog__close" aria-label="Close card" autofocus>
+            <span aria-hidden="true">×</span>
+          </button>
+          <button type="button" class="tcard-dialog__flip" aria-pressed="false">
+            <span aria-hidden="true">↻</span> Flip
+          </button>
+          <div class="tcard-stage">
+            <article class="tcard">
+              <div class="tcard__tilt">
+                <div class="tcard__inner">
+                  <div class="tcard__face tcard__face--front"></div>
+                  <div class="tcard__face tcard__face--back" aria-hidden="true">
+                    <div class="tcard__emblem">
+                      <img src="https://dirgyzwl2hnqq.cloudfront.net/ccf17f3580e19b7680cf1d66e39ded65/dist/img/tiger-head.png" alt="">
+                    </div>
+                    <p class="tcard__back-label">Princeton Basketball</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </dialog>
+      </section>
+  </section>
+
+  <!-- VIEW 3: TIMELINE -->
+  <section id="view-timeline" class="page-view"
+           aria-labelledby="timeline-title" hidden>
+    <div id="timeline" class="timeline"
+         aria-labelledby="timeline-title">
+      <h2 id="timeline-title" class="timeline__title">
+        Season Timeline 2026–27
+      </h2>
+      <div class="timeline__scroller" tabindex="0" role="region"
+           aria-label="Season schedule, scrolls horizontally">
+        <div class="timeline__track"></div>
+      </div>
+    </div>
+  </section>
+    </main>
     </body>
 </html>
