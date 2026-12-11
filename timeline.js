@@ -11,7 +11,7 @@
 
 (function () {
   // Which team's schedule to show: 'womens' or 'mens'. Must match a key in schedule.json.
-  const TEAM = 'womens';
+  const TEAM = document.body.dataset.team || 'mens'; // from <body data-team="...">
 
   const PX_PER_DAY = 14; //one day is 14px
   const EDGE_PAD = 40;   // space before the first month and after the last
@@ -35,7 +35,7 @@
 
   async function loadGames() {
     try {
-      const res = await fetch('schedule.json');
+      const res = await fetch('../schedule.json');
       const schedule = await res.json();
       const games = schedule[TEAM]; // pick this team's list out of the file
       if (Array.isArray(games) && games.length) return games;
