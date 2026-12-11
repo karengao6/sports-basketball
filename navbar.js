@@ -52,3 +52,15 @@ candidatesDropdown.addEventListener('keydown', (event) => {
         candidatesToggle.focus();
     }
 });
+
+// Keep the page content (and header) directly below the fixed navbar
+const topNavEl = document.getElementById('top-nav');
+function updateNavHeight() {
+    // Ignore the open mobile menu so the page doesn't jump when it expands
+    if (!topNavEl || topNavEl.classList.contains('expand')) return;
+    document.documentElement.style.setProperty('--nav-height', topNavEl.offsetHeight + 'px');
+}
+updateNavHeight();
+window.addEventListener('resize', updateNavHeight);
+window.addEventListener('load', updateNavHeight);
+if (topNavEl && 'ResizeObserver' in window) new ResizeObserver(updateNavHeight).observe(topNavEl);
