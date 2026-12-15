@@ -8,7 +8,8 @@
 //       "stats": { "PPG": "12.4", "RPG": "6.1" },      // label -> value, shown as chips
 //       "strengths": ["Pick-and-pop shooting"],
 //       "weaknesses": ["Foul trouble"],
-//       "highlights": ["24 points vs. Hofstra"] }
+//       "highlights": ["24 points vs. Hofstra"],
+//       "note": "Listed at center. Grouped with the forwards." }  // listed in a notes block below the binder
 //   ],
 //   "coaches": [
 //     { "name": "...", "title": "Head Coach", "photo": "...", "bio": "...", "highlights": [] }
@@ -105,7 +106,26 @@
 
     buildTabs();
     showSpread(0);
+    renderNotes(players);
     narrow.addEventListener('change', () => showSpread(spreadStart));
+  }
+
+  // Roster notes (e.g. a player grouped outside their listed position) sit under the binder.
+  function renderNotes(players) {
+    const noted = players.filter((p) => p.note);
+    if (!noted.length) return;
+    const notes = el('aside', 'roster__notes');
+    notes.setAttribute('aria-label', 'Roster notes');
+    notes.append(el('h3', 'roster__notes-title', 'Notes'));
+    const list = el('ul', 'roster__notes-list');
+    for (const p of noted) {
+      const item = el('li', 'roster__note');
+      const who = p.number ? `No. ${p.number} ${p.name}` : p.name;
+      item.append(el('strong', 'roster__note-name', `${who}: `), p.note);
+      list.append(item);
+    }
+    notes.append(list);
+    section.querySelector('.binder').after(notes);
   }
 
   function pagesPerSpread() {

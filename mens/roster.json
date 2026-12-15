@@ -19,8 +19,8 @@
     {"number": "30", "name": "Christopher Kirkpatrick", "position": "G", "photo": "../assets/mens/guards/christopher-kirkpatrick.webp"},
     {"number": "33", "name": "Jackson Hicke", "position": "G", "photo": "../assets/mens/guards/jackson-hicke.webp"},
     {"number": "66", "name": "Cooper Mueler", "position": "G", "photo": "../assets/mens/guards/cooper-mueller.webp"},
-    {"number": "23", "name": "Sebastian Whitfield", "position": "G/F", "photo": "../assets/mens/guards-forwards/sebastian-whitfield.webp"},
-    {"number": "9", "name": "William Higgs", "position": "C", "photo": "../assets/mens/center/william-higgs.webp"}
+    {"number": "23", "name": "Sebastian Whitfield", "position": "F", "note": "Listed as a guard/forward, but grouped with the forwards for visual purposes.", "photo": "../assets/mens/guards-forwards/sebastian-whitfield.webp"},
+    {"number": "9", "name": "William Higgs", "position": "F", "note": "Listed as a center, but grouped with the forwards for visual purposes.", "photo": "../assets/mens/center/william-higgs.webp"}
   ],
   "coaches": [
     {"name": "Mitch Henderson", "title": "Head Coach", "photo": "../assets/mens/coaches/mitch-henderson.webp"},

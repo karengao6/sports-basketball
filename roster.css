@@ -768,6 +768,8 @@
   margin: 0;
 }
 
+/* Short editor's note, e.g. why a player is grouped under a different position */
+
 .tcard__soon {
   margin: 0;
   color: #8a6a4a;
@@ -968,4 +970,40 @@
   .pocket-card:focus-visible {
     transform: none;
   }
+}
+
+/* Notes under the binder (players grouped outside their listed position, etc.) */
+.roster__notes {
+  max-width: 640px;
+  margin: 1.5rem auto 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid #cfcfcf;
+  font-family: var(--font-ui, sans-serif);
+}
+
+.roster__notes .roster__notes-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-ui, sans-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.roster__notes-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roster__note {
+  margin: 0 0 0.3rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #333;
+}
+
+.roster__note-name {
+  font-weight: 600;
+  color: #111;
 }
