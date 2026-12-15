@@ -1,0 +1,31 @@
+/* Prince fonts for the men's and women's team pages,
+   matching the root landing page. */
+
+body {
+  font-family: minion-pro, Georgia, serif;
+  color: #111111;
+}
+
+h1,
+h2,
+.mens-team-name {
+  font-family: franklin-gothic-urw-comp, "Franklin Gothic Medium Cond", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(26px, 3.5vw, 36px);
+  line-height: 1.05;
+}
+
+.page-toggle__button,
+.content-toggle__button {
+  font-family: sofia-pro, "Sofia Pro", sans-serif;
+}

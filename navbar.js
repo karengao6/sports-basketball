@@ -28,30 +28,34 @@ const candidatesToggle = document.getElementById('candidates-toggle');
 const candidatesMenu = document.getElementById('candidates-menu');
 
 function closeCandidates() {
+    if (!candidatesToggle) return;
     candidatesToggle.setAttribute('aria-expanded', 'false');
     candidatesMenu.hidden = true;
 }
 
-candidatesToggle.addEventListener('click', () => {
-    const isExpanded = candidatesToggle.getAttribute('aria-expanded') === 'true';
-    candidatesToggle.setAttribute('aria-expanded', String(!isExpanded));
-    candidatesMenu.hidden = isExpanded;
-});
+// The landing page has no Sections dropdown
+if (candidatesDropdown) {
+    candidatesToggle.addEventListener('click', () => {
+        const isExpanded = candidatesToggle.getAttribute('aria-expanded') === 'true';
+        candidatesToggle.setAttribute('aria-expanded', String(!isExpanded));
+        candidatesMenu.hidden = isExpanded;
+    });
 
-document.addEventListener('click', (event) => {
-    if (!candidatesDropdown.contains(event.target)) closeCandidates();
-});
+    document.addEventListener('click', (event) => {
+        if (!candidatesDropdown.contains(event.target)) closeCandidates();
+    });
 
-candidatesDropdown.addEventListener('focusout', (event) => {
-    if (!candidatesDropdown.contains(event.relatedTarget)) closeCandidates();
-});
+    candidatesDropdown.addEventListener('focusout', (event) => {
+        if (!candidatesDropdown.contains(event.relatedTarget)) closeCandidates();
+    });
 
-candidatesDropdown.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-        closeCandidates();
-        candidatesToggle.focus();
-    }
-});
+    candidatesDropdown.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeCandidates();
+            candidatesToggle.focus();
+        }
+    });
+}
 
 // Keep the page content (and header) directly below the fixed navbar
 const topNavEl = document.getElementById('top-nav');
