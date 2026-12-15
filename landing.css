@@ -1,0 +1,234 @@
+/* Root landing page: pick the men's or women's guide.
+   Both teams get identical space and treatment. */
+
+.landing {
+  --ink: #111111;
+  --muted: #555555;
+  --rule: #111111;
+  --orange: #ea561c;
+  --paper: #ffffff;
+
+  --display: franklin-gothic-urw-comp, "Franklin Gothic Medium Cond", "Arial Narrow", sans-serif;
+  --label: franklin-gothic-urw-cond, "Franklin Gothic Book", "Arial Narrow", sans-serif;
+  --serif: minion-pro, Georgia, serif;
+
+  /* navbar.css adds a large bottom padding for the long team pages */
+  padding-bottom: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#main-content.landing-main {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: calc(var(--nav-height, 48px) + 48px) 32px 56px;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  text-align: center;
+  padding-bottom: 28px;
+  border-bottom: 3px double var(--rule);
+}
+
+.masthead__kicker {
+  margin: 0 0 14px;
+  font-family: var(--label);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.masthead__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(44px, 8vw, 104px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.masthead__logo {
+  width: 0.9em;
+  height: 0.9em;
+  flex-shrink: 0;
+}
+
+.masthead__deck {
+  max-width: 40em;
+  margin: 18px auto 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- Team columns ---------- */
+
+.teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 36px;
+}
+
+.team {
+  min-width: 0;
+  padding: 0 28px;
+}
+
+.team:first-child {
+  padding-left: 0;
+  border-right: 1px solid #cfcfcf; /* newspaper column rule */
+}
+
+.team:last-child {
+  padding-right: 0;
+}
+
+.team__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.team__photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e9e9e9;
+}
+
+.team__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.team__name {
+  margin: 20px 0 6px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Headline picks up an underline on hover, like a story link */
+.team__name {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+/* Hover and keyboard focus get the same treatment */
+.team__link:hover .team__photo img,
+.team__link:focus-visible .team__photo img {
+  transform: scale(1.03);
+}
+
+.team__link:hover .team__name,
+.team__link:focus-visible .team__name {
+  text-decoration-color: var(--orange);
+}
+
+.team__link:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 8px;
+}
+
+/* ---------- Credits ---------- */
+
+.credits {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid #cfcfcf;
+  scroll-margin-top: calc(var(--nav-height, 48px) + 16px);
+}
+
+.credits__title {
+  margin: 0 0 16px;
+  font-family: var(--label);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.credits__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px 32px;
+  margin: 0;
+}
+
+.credits__list dt {
+  font-family: var(--label);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.credits__list dd {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-size: 17px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 700px) {
+  #main-content.landing-main {
+    padding: calc(var(--nav-height, 40px) + 28px) 18px 40px;
+  }
+
+  .masthead__title {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .masthead__logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .masthead__deck {
+    font-size: 18px;
+  }
+
+  .teams {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .team,
+  .team:first-child,
+  .team:last-child {
+    padding: 0;
+    border-right: 0;
+  }
+
+  .team + .team {
+    padding-top: 36px;
+    border-top: 1px solid #cfcfcf;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team__photo img,
+  .team__name {
+    transition: none;
+  }
+}

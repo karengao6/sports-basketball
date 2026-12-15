@@ -1,0 +1,40 @@
+.about-content {
+  display: flex;
+  flex-direction: row;
+}
+
+.about-summary {
+  width: 70%;
+  font-size: 20px;
+  flex: 3;
+}
+
+/* Give the Strengths / Areas for Growth column its own share of the row
+   so the toggle isn't squeezed down to its minimum size */
+.strengths-growths {
+  flex: 2;
+  min-width: 0;
+}
+
+/* Let the toggle labels wrap instead of spilling out when space is tight */
+.strengths-growths .content-toggle__button {
+  white-space: normal;
+}
+
+/* On narrow screens, stack the summary above the toggle */
+@media (max-width: 700px) {
+  .about-content {
+    flex-direction: column;
+  }
+
+  .about-summary {
+    width: auto;
+  }
+}
+
+/* Centered section titles and Strengths / Areas for Growth content */
+#about-title,
+#members-title,
+.strengths-growths .team-content {
+  text-align: center;
+}

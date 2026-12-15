@@ -1,0 +1,25 @@
+{
+  "players": [
+    {"number": "1", "name": "Emily Eadie", "position": "F", "class": "Junior", "height": "6-1", "photo": "../assets/womens/forwards/emily-eadie.webp"},
+    {"number": "8", "name": "Sarah Lessig", "position": "F", "class": "Sophomore", "height": "6-2", "photo": "../assets/womens/forwards/sarah-lessig.webp"},
+    {"number": "3", "name": "Cristina Parrella", "position": "G", "class": "Junior", "height": "5-11", "photo": "../assets/womens/guards/cristina-parrella.webp"},
+    {"number": "4", "name": "Grace O'Sullivan", "position": "G", "class": "Sophomore", "height": "6-0", "photo": "../assets/womens/guards/grace-o-sullivan.webp"},
+    {"number": "7", "name": "Ava Yoon", "position": "G", "class": "Freshman", "height": "5-8", "photo": "../assets/womens/guards/ava-yoon.webp"},
+    {"number": "10", "name": "Skye Belker", "position": "G", "class": "Senior", "height": "5-9", "photo": "../assets/womens/guards/skye-belker.webp"},
+    {"number": "11", "name": "Mei-Ling Perry", "position": "G", "class": "Freshman", "height": "5-10", "photo": "../assets/womens/guards/meiling-perry.webp"},
+    {"number": "13", "name": "Ashley Chea", "position": "G", "class": "Senior", "height": "5-8", "photo": "../assets/womens/guards/ashley-chea.webp"},
+    {"number": "21", "name": "Toby Nweke", "position": "G", "class": "Junior", "height": "5-10", "photo": "../assets/womens/guards/toby-nweke.webp"},
+    {"number": "24", "name": "Mari Bickley", "position": "G", "class": "Senior", "height": "5-10", "photo": "../assets/womens/guards/mari-bickley.webp"},
+    {"number": "2", "name": "Olivia Hutcherson", "position": "G/F", "class": "Senior", "height": "6-0", "photo": "../assets/womens/forwards-guards/olivia-hutcherson.webp"},
+    {"number": "5", "name": "Fadima Tall", "position": "G/F", "class": "Senior", "height": "6-1", "photo": "../assets/womens/forwards-guards/fadima-tall.webp"},
+    {"number": "9", "name": "Sarah Aldeguer", "position": "G/F", "class": "Freshman", "height": "6-2", "photo": "../assets/womens/forwards-guards/sarah-aldeguer.webp"},
+    {"number": "22", "name": "Eva Smith", "position": "G/F", "class": "Freshman", "height": "6-1", "photo": "../assets/womens/forwards-guards/eva-smith.webp"}
+  ],
+  "coaches": [
+    {"name": "Lauren Gosselin", "title": "Head Coach", "photo": "../assets/womens/coaches/lauren-gosselin.webp"},
+    {"name": "Lindsay Werner", "title": "Assistant Coach", "photo": "../assets/womens/coaches/lindsay-werner.webp"},
+    {"name": "Jordan Edwards", "title": "Assistant Coach/Recruiting Coordinator", "photo": "../assets/womens/coaches/jordan-edwards.webp"},
+    {"name": "Jenna Ross", "title": "Assistant Coach", "photo": "../assets/womens/coaches/jenna-ross.webp"},
+    {"name": "Grace Stone", "title": "Director of Basketball Operations", "photo": "../assets/womens/coaches/grace-stone.webp"}
+  ]
+}

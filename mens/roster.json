@@ -1,0 +1,32 @@
+{
+  "players": [
+    {"number": "4", "name": "CJ Happy", "position": "F", "photo": "../assets/mens/forwards/cj-happy.webp"},
+    {"number": "7", "name": "Malik Abdullahi", "position": "F", "photo": "../assets/mens/forwards/malik-abduhalli.webp"},
+    {"number": "11", "name": "Will Kutzler", "position": "F", "photo": "../assets/mens/guards/will-kutzler.webp"},
+    {"number": "12", "name": "Jacob Huggins", "position": "F", "photo": "../assets/mens/forwards/jacob-huggins.webp"},
+    {"number": "15", "name": "Cash McSweeney", "position": "F", "photo": "../assets/mens/forwards/cash-mcsweeney.webp"},
+    {"number": "24", "name": "Jacob Hammond", "position": "F", "photo": "../assets/mens/forwards/jacob-hammond.webp"},
+    {"number": "0", "name": "Louis O’Keefe", "position": "G", "photo": "../assets/mens/guards/louis-o-keefe.webp"},
+    {"number": "1", "name": "Jake Sussberg", "position": "G", "photo": "../assets/mens/guards/jake-sussberg.webp"},
+    {"number": "2", "name": "Peyton Seals", "position": "G", "photo": "../assets/mens/guards/peyton-seals.webp"},
+    {"number": "3", "name": "Dalen Davis", "position": "G", "photo": "../assets/mens/guards/dalen-davis.webp"},
+    {"number": "5", "name": "Ethan Sabec", "position": "G", "photo": "../assets/mens/guards/ethan-sabec.webp"},
+    {"number": "6", "name": "Ryan Mandes", "position": "G", "photo": "../assets/mens/guards/ryan-mandes.webp"},
+    {"number": "8", "name": "Landon Clark", "position": "G", "photo": "../assets/mens/guards/landon-clark.webp"},
+    {"number": "10", "name": "Noah Cohen", "position": "G", "photo": "../assets/mens/guards/noah-cohen.webp"},
+    {"number": "21", "name": "Jack Stanton", "position": "G", "photo": "../assets/mens/guards/jack-stanton.webp"},
+    {"number": "22", "name": "Zio Kim", "position": "G", "photo": "../assets/mens/guards/zio-kim.webp"},
+    {"number": "30", "name": "Christopher Kirkpatrick", "position": "G", "photo": "../assets/mens/guards/christopher-kirkpatrick.webp"},
+    {"number": "33", "name": "Jackson Hicke", "position": "G", "photo": "../assets/mens/guards/jackson-hicke.webp"},
+    {"number": "66", "name": "Cooper Mueler", "position": "G", "photo": "../assets/mens/guards/cooper-mueller.webp"},
+    {"number": "23", "name": "Sebastian Whitfield", "position": "G/F", "photo": "../assets/mens/guards-forwards/sebastian-whitfield.webp"},
+    {"number": "9", "name": "William Higgs", "position": "C", "photo": "../assets/mens/center/william-higgs.webp"}
+  ],
+  "coaches": [
+    {"name": "Mitch Henderson", "title": "Head Coach", "photo": "../assets/mens/coaches/mitch-henderson.webp"},
+    {"name": "Mike Brennan", "title": "Associate Head Coach", "photo": "../assets/mens/coaches/mike-brennan.webp"},
+    {"name": "Luke Gore", "title": "Assistant Coach/Recruiting Coordinator", "photo": "../assets/mens/coaches/luke-gore.webp"},
+    {"name": "Justin Bradley", "title": "Assistant Coach", "photo": "../assets/mens/coaches/justin-bradley.webp"},
+    {"name": "Ross Brenner", "title": "Director of Basketball Operations", "photo": "../assets/mens/coaches/ross-brenner.webp"}
+  ]
+}

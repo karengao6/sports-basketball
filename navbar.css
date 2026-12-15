@@ -1,5 +1,6 @@
 body {
     margin: 0;
+    padding-bottom: 1000px;
 }
 
 .page-view[hidden],
@@ -353,7 +354,7 @@ article {
     height: 50px;
     border-radius: 50%;
 
-    background-image: url("images/basketball.png");
+    background-image: url("assets/basketball.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -384,7 +385,8 @@ article {
 
 /* Main page layout */
 #main-content {
-    padding: 100px 24px 40px;
+    /* --nav-height is set by navbar.js so the header sits right under the fixed navbar */
+    padding: var(--nav-height, 48px) 24px 40px;
     box-sizing: border-box;
 }
 
@@ -423,7 +425,7 @@ article {
     height: 34px;
     border-radius: 50%;
 
-    background-image: url("images/basketball.png");
+    background-image: url("assets/basketball.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -465,7 +467,7 @@ article {
 
 @media (max-width: 600px) {
     #main-content {
-        padding: 80px 16px 32px;
+        padding: var(--nav-height, 40px) 16px 32px;
     }
 
     #main-content > .page-toggle {

@@ -3,7 +3,7 @@
 // {
 //   "players": [
 //     { "number": "4", "name": "CJ Happy", "position": "F",
-//       "photo": "assets/CJ-Happy.webp",   // portrait headshot, ideally 600×900 or larger
+//       "photo": "assets/cj-happy.webp",   // portrait headshot, ideally 600×900 or larger
 //       "class": "Junior", "height": "6-8", "weight": "215 lbs",
 //       "stats": { "PPG": "12.4", "RPG": "6.1" },      // label -> value, shown as chips
 //       "strengths": ["Pick-and-pop shooting"],
@@ -17,7 +17,7 @@
 // position must be one of the keys in POSITION_GROUPS. number is a string so "0" and "00" differ.
 
 (function () {
-  const ROSTER_FILE = 'roster-mens.json';
+  const ROSTER_FILE = 'roster.json'; // the roster in the same folder as the page
 
   // Order of the groups on the page, and where the dot sits on the little court (0–100 box).
   const POSITION_GROUPS = [
