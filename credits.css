@@ -1,0 +1,40 @@
+/* Credits block at the bottom of every page. One typeface throughout. */
+
+.credits {
+  max-width: 1200px;
+  margin: 56px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #cfcfcf;
+  font-family: var(--font-ui);
+  scroll-margin-top: calc(var(--nav-height, 48px) + 16px);
+}
+
+.credits .credits__title {
+  margin: 0 0 16px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.credits__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px 32px;
+  margin: 0;
+}
+
+.credits__list dt {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+.credits__list dd {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+}

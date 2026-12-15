@@ -1,0 +1,40 @@
+/* Shared type for every page: landing, men's and women's.
+   Display: Franklin Gothic Compressed, for headlines.
+   UI:      Franklin Gothic, for navigation, toggles, labels and credits.
+   Body:    Minion, for reading text. */
+
+:root {
+  --font-display: franklin-gothic-urw-comp, "Franklin Gothic Medium Cond", "Arial Narrow", sans-serif;
+  --font-ui: franklin-gothic-urw, "Franklin Gothic Book", "Helvetica Neue", Arial, sans-serif;
+  --font-body: minion-pro, Georgia, serif;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #111111;
+}
+
+h1,
+h2,
+.mens-team-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(26px, 3.5vw, 36px);
+  line-height: 1.05;
+}
+
+button,
+.page-toggle__button,
+.content-toggle__button {
+  font-family: var(--font-ui);
+}

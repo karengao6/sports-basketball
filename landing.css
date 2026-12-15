@@ -8,9 +8,6 @@
   --orange: #ea561c;
   --paper: #ffffff;
 
-  --display: franklin-gothic-urw-comp, "Franklin Gothic Medium Cond", "Arial Narrow", sans-serif;
-  --label: franklin-gothic-urw-cond, "Franklin Gothic Book", "Arial Narrow", sans-serif;
-  --serif: minion-pro, Georgia, serif;
 
   /* navbar.css adds a large bottom padding for the long team pages */
   padding-bottom: 0;
@@ -25,7 +22,7 @@
   padding: calc(var(--nav-height, 48px) + 48px) 32px 56px;
 }
 
-/* ---------- Masthead ---------- */
+/* Masthead */
 
 .masthead {
   text-align: center;
@@ -35,7 +32,7 @@
 
 .masthead__kicker {
   margin: 0 0 14px;
-  font-family: var(--label);
+  font-family: var(--font-ui);
   font-size: 15px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -48,7 +45,7 @@
   justify-content: center;
   gap: 0.25em;
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(44px, 8vw, 104px);
   line-height: 0.95;
@@ -65,13 +62,13 @@
 .masthead__deck {
   max-width: 40em;
   margin: 18px auto 0;
-  font-family: var(--serif);
+  font-family: var(--font-body);
   font-size: 20px;
   line-height: 1.45;
   color: var(--muted);
 }
 
-/* ---------- Team columns ---------- */
+/* Team columns */
 
 .teams {
   display: grid;
@@ -117,15 +114,12 @@
 
 .team__name {
   margin: 20px 0 6px;
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(32px, 4.2vw, 52px);
   line-height: 1;
   text-transform: uppercase;
-}
-
-/* Headline picks up an underline on hover, like a story link */
-.team__name {
+  /* Underline appears on hover, like a story link */
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 3px;
@@ -149,44 +143,7 @@
   outline-offset: 8px;
 }
 
-/* ---------- Credits ---------- */
-
-.credits {
-  margin-top: 56px;
-  padding-top: 20px;
-  border-top: 1px solid #cfcfcf;
-  scroll-margin-top: calc(var(--nav-height, 48px) + 16px);
-}
-
-.credits__title {
-  margin: 0 0 16px;
-  font-family: var(--label);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.credits__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px 32px;
-  margin: 0;
-}
-
-.credits__list dt {
-  font-family: var(--label);
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.credits__list dd {
-  margin: 2px 0 0;
-  font-family: var(--serif);
-  font-size: 17px;
-}
-
-/* ---------- Small screens ---------- */
+/* Small screens */
 
 @media (max-width: 700px) {
   #main-content.landing-main {
